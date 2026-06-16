@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9-TOPAZ | AP 9 — Ekonomiks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { jakarta: ['Plus Jakarta Sans','sans-serif'], playfair: ['Playfair Display','serif'] } } }
+        }
+    </script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Plus Jakarta Sans',sans-serif;background:#0D0C12;color:#fff}
+        ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#2D2B3B;border-radius:3px}::-webkit-scrollbar-thumb:hover{background:#4B4860}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+        @keyframes float-delay{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes pulse-glow{0%,100%{box-shadow:0 0 20px rgba(16,185,129,0.15)}50%{box-shadow:0 0 50px rgba(16,185,129,0.35)}}
+        @keyframes rotate-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes shake{0%,100%{transform:translateX(0)}10%,30%,50%,70%,90%{transform:translateX(-6px)}20%,40%,60%,80%{transform:translateX(6px)}}
+        .animate-float{animation:float 6s ease-in-out infinite}
+        .animate-float-delay{animation:float-delay 5s ease-in-out 1.5s infinite}
+        .animate-fadeInUp{animation:fadeInUp 0.8s ease-out forwards}
+        .animate-pulse-glow{animation:pulse-glow 3s ease-in-out infinite}
+        .animate-rotate-slow{animation:rotate-slow 25s linear infinite}
+        .stagger-1{animation-delay:.1s}.stagger-2{animation-delay:.2s}.stagger-3{animation-delay:.3s}.stagger-4{animation-delay:.4s}.stagger-5{animation-delay:.5s}.stagger-6{animation-delay:.6s}
+        .glass{background:rgba(20,18,29,0.7);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.05)}
+        .glass-hover{transition:all .3s}.glass-hover:hover{background:rgba(30,28,41,0.8);border-color:rgba(16,185,129,0.2);transform:translateY(-4px);box-shadow:0 20px 40px -15px rgba(16,185,129,0.1)}
+        .emerald-gradient{background:linear-gradient(135deg,#34d399,#10b981,#059669);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .emerald-bg{background:linear-gradient(135deg,#34d399,#10b981,#059669)}
+        .amber-gradient{background:linear-gradient(135deg,#fbbf24,#f59e0b,#d97706);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .blue-gradient{background:linear-gradient(135deg,#60a5fa,#3b82f6,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .red-gradient{background:linear-gradient(135deg,#f87171,#ef4444,#dc2626);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .section-hidden{opacity:0;transform:translateY(30px);transition:all .8s ease-out}.section-visible{opacity:1;transform:translateY(0)}
+        .card-shine{position:relative;overflow:hidden}.card-shine::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.02) 0%,transparent 70%);opacity:0;transition:opacity .5s;pointer-events:none}.card-shine:hover::before{opacity:1}
+        .nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:linear-gradient(90deg,#10b981,#059669);transition:width .3s}.nav-link:hover::after{width:100%}
+        .modal-overlay{opacity:0;pointer-events:none;transition:opacity .3s}.modal-overlay.active{opacity:1;pointer-events:auto}
+        .modal-content{transform:scale(0.9) translateY(20px);transition:transform .3s}.modal-overlay.active .modal-content{transform:scale(1) translateY(0)}
+        .divider-emerald{height:1px;background:linear-gradient(90deg,transparent,rgba(16,185,129,0.3),transparent)}
+        #loginGate{position:fixed;inset:0;z-index:9999;background:#0D0C12;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s ease}
+        #loginGate.unlocked{opacity:0;visibility:hidden;pointer-events:none}
+        #loginGate input:focus{outline:none;border-color:rgba(16,185,129,0.5);box-shadow:0 0 0 3px rgba(16,185,129,0.1)}
+        #loginGate input.shake-error{animation:shake .5s ease-in-out;border-color:rgba(239,68,68,0.5)!important;box-shadow:0 0 0 3px rgba(239,68,68,0.1)!important}
+        #mainContent{opacity:0;transition:opacity .8s ease .3s}#mainContent.revealed{opacity:1}
+        .topic-card:hover .topic-icon{transform:scale(1.1) rotate(3deg)}
+    </style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+<!-- LOGIN GATE -->
+<div id="loginGate">
+    <div class="absolute inset-0">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-1/3 right-1/4 w-80 h-80 bg-emerald-600/5 rounded-full blur-3xl animate-float-delay"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] border border-emerald-400/5 rounded-full animate-rotate-slow"></div>
+    </div>
+    <div class="relative z-10 text-center px-6 w-full max-w-sm">
+        <div class="mb-8">
+            <img src="https://z-cdn-media.chatglm.cn/files/c4d25cf6-95e6-4ffb-855c-5a49be0569e3.jpg?auth_key=1881512784-a706d6f2bbe046d6b8d4e9b4703c53bb-0-3bc2e23740518d82c457efaf7290f646" alt="9-Topaz" class="w-24 h-24 rounded-full object-cover mx-auto mb-5 ring-4 ring-emerald-400/30 animate-pulse-glow">
+            <h1 class="font-playfair text-3xl font-bold emerald-gradient mb-2">9-TOPAZ</h1>
+            <p class="text-sm text-slate-400">AP 9 — Ekonomiks</p>
+        </div>
+        <div class="glass rounded-2xl p-8" style="border:1px solid rgba(16,185,129,0.1)">
+            <div class="flex items-center justify-center gap-2 mb-5">
+                <span class="iconify text-emerald-400 text-xl" data-icon="solar:lock-keyhole-bold-duotone"></span>
+                <h2 class="font-semibold text-white text-lg">Mag-Log In</h2>
+            </div>
+            <div class="mb-4 text-left">
+                <label class="text-xs text-slate-500 mb-1.5 block">Passcode</label>
+                <div class="relative">
+                    <input type="password" id="passcodeInput" placeholder="Ilagay ang passcode" autocomplete="off" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 transition-all duration-200 pr-10">
+                    <button onclick="toggleVis()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-emerald-400 transition-colors"><span id="eyeIcon" class="iconify text-lg" data-icon="solar:eye-bold-duotone"></span></button>
+                </div>
+            </div>
+            <div id="loginError" class="text-red-400 text-xs mb-3 h-4 transition-opacity opacity-0">Maling passcode. Subukan muli.</div>
+            <button onclick="submitPasscode()" class="w-full emerald-bg text-black font-semibold py-3 rounded-xl hover:opacity-90 transition-all text-sm flex items-center justify-center gap-2">
+                <span class="iconify" data-icon="solar:lock-unlocked-bold-duotone"></span> Pumasok
+            </button>
+        </div>
+        <p class="text-[10px] text-slate-700 mt-6">Website Created by Kian V</p>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 glass border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <img src="https://z-cdn-media.chatglm.cn/files/c4d25cf6-95e6-4ffb-855c-5a49be0569e3.jpg?auth_key=1881512784-a706d6f2bbe046d6b8d4e9b4703c53bb-0-3bc2e23740518d82c457efaf7290f646" alt="9-Topaz" class="w-10 h-10 rounded-full object-cover ring-2 ring-emerald-400/30">
+            <div><span class="font-bold text-emerald-400 text-lg tracking-wide">9-TOPAZ</span><p class="text-[10px] text-slate-500 -mt-0.5">AP 9 — Ekonomiks</p></div>
+        </div>
+        <div class="hidden md:flex items-center gap-6">
+            <a href="#home" class="nav-link text-sm text-slate-300 hover:text-emerald-400 transition-colors">Home</a>
+            <a href="#intro" class="nav-link text-sm text-slate-300 hover:text-emerald-400 transition-colors">Introduksyon</a>
+            <a href="#systems" class="nav-link text-sm text-slate-300 hover:text-emerald-400 transition-colors">Sistema</a>
+            <a href="#concepts" class="nav-link text-sm text-slate-300 hover:text-emerald-400 transition-colors">Konsepto</a>
+            <a href="#factors" class="nav-link text-sm text-slate-300 hover:text-emerald-400 transition-colors">Salik</a>
+            <a href="#supply" class="nav-link text-sm text-slate-300 hover:text-emerald-400 transition-colors">Supply & Demand</a>
+            <a href="#quiz" class="nav-link text-sm text-slate-300 hover:text-emerald-400 transition-colors">Quiz</a>
+        </div>
+        <button id="mobileMenuBtn" class="md:hidden text-slate-300 hover:text-emerald-400"><span class="iconify text-2xl" data-icon="solar:hamburger-menu-bold-duotone"></span></button>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/5 px-6 py-4 space-y-3">
+        <a href="#home" class="block text-sm text-slate-300 hover:text-emerald-400 py-1">Home</a>
+        <a href="#intro" class="block text-sm text-slate-300 hover:text-emerald-400 py-1">Introduksyon</a>
+        <a href="#systems" class="block text-sm text-slate-300 hover:text-emerald-400 py-1">Sistema</a>
+        <a href="#concepts" class="block text-sm text-slate-300 hover:text-emerald-400 py-1">Konsepto</a>
+        <a href="#factors" class="block text-sm text-slate-300 hover:text-emerald-400 py-1">Salik</a>
+        <a href="#supply" class="block text-sm text-slate-300 hover:text-emerald-400 py-1">Supply & Demand</a>
+        <a href="#quiz" class="block text-sm text-slate-300 hover:text-emerald-400 py-1">Quiz</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <div class="absolute inset-0">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-1/3 right-1/4 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl animate-float-delay"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-emerald-400/5 rounded-full animate-rotate-slow"></div>
+    </div>
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-6">
+        <div class="animate-fadeInUp opacity-0 stagger-1"><div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-8"><div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div><span class="text-xs text-slate-400 tracking-wider uppercase">Baitang 9 — AP: Ekonomiks (Unang Markahan)</span></div></div>
+        <div class="animate-fadeInUp opacity-0 stagger-2"><img src="https://z-cdn-media.chatglm.cn/files/c4d25cf6-95e6-4ffb-855c-5a49be0569e3.jpg?auth_key=1881512784-a706d6f2bbe046d6b8d4e9b4703c53bb-0-3bc2e23740518d82c457efaf7290f646" alt="9-Topaz" class="w-36 h-36 rounded-full object-cover mx-auto mb-8 ring-4 ring-emerald-400/30 animate-pulse-glow"></div>
+        <h1 class="animate-fadeInUp opacity-0 stagger-3 font-playfair text-5xl md:text-7xl font-bold mb-3 tracking-tight"><span class="emerald-gradient">9-TOPAZ</span></h1>
+        <p class="animate-fadeInUp opacity-0 stagger-3 text-xl md:text-2xl text-slate-300 mb-2 font-light">Ekonomiks</p>
+        <p class="animate-fadeInUp opacity-0 stagger-4 text-sm text-slate-500 mb-2">Araling Panlipunan 9 • Unang Markahan • Bagong Kurikulum</p>
+        <div class="animate-fadeInUp opacity-0 stagger-4 flex flex-wrap justify-center gap-4 mb-10">
+            <div class="glass rounded-xl px-4 py-2 flex items-center gap-2"><span class="iconify text-emerald-400" data-icon="solar:user-bold-duotone"></span><span class="text-xs text-slate-400">Guro: <span class="text-emerald-400 font-semibold">Ma'am Suarez</span></span></div>
+            <div class="glass rounded-xl px-4 py-2 flex items-center gap-2"><span class="iconify text-cyan-400" data-icon="solar:code-bold-duotone"></span><span class="text-xs text-slate-400">Ginawa ni: <span class="text-cyan-400 font-semibold">Kian V</span></span></div>
+        </div>
+        <div class="animate-fadeInUp opacity-0 stagger-5 flex flex-wrap justify-center gap-4">
+            <a href="#intro" class="emerald-bg text-black font-semibold px-8 py-3 rounded-xl hover:opacity-90 transition-all flex items-center gap-2"><span class="iconify" data-icon="solar:book-bold-duotone"></span> Magsimula</a>
+            <a href="#quiz" class="glass emerald-border px-8 py-3 rounded-xl text-emerald-400 font-medium hover:bg-emerald-400/5 transition-all flex items-center gap-2" style="border:1px solid rgba(16,185,129,0.3)"><span class="iconify" data-icon="solar:diploma-verified-bold-duotone"></span> Quiz</a>
+        </div>
+    </div>
+</section>
+
+<!-- INTRO TO ECONOMICS -->
+<section id="intro" class="relative py-24 section-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-4" style="border:1px solid rgba(16,185,129,0.2)"><span class="iconify text-emerald-400" data-icon="solar:book-2-bold-duotone"></span><span class="text-xs text-emerald-400 tracking-wider uppercase">Paksa 1</span></div>
+            <h2 class="font-playfair text-3xl md:text-5xl font-bold mb-4">Introduksyon sa <span class="emerald-gradient">Ekonomiks</span></h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">Pag-unawa sa batayan ng ekonomiks—bakit ito mahalaga at paano ito nakakaapekto sa ating araw-araw na buhay.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="glass rounded-2xl p-8 card-shine" style="border:1px solid rgba(16,185,129,0.1)">
+                <div class="flex items-center gap-3 mb-5"><div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center"><span class="iconify text-emerald-400 text-2xl" data-icon="solar:book-2-bold-duotone"></span></div><div><h3 class="font-bold text-lg text-white">Ano ang Ekonomiks?</h3><span class="text-xs text-emerald-400">Kahulugan</span></div></div>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">Ang <strong class="text-emerald-300">Ekonomiks</strong> ay ang agham panlipunan na nag-aaral kung paano ang mga indibidwal, negosyo, at lipunan ay gumagawa ng mga desisyon kung paano gamitin ang <strong class="text-emerald-300">limitadong yaman</strong> upang matugunan ang kanilang <strong class="text-emerald-300">walang katapusang kagustuhan at pangangailangan</strong>.</p>
+                <p class="text-sm text-slate-300 leading-relaxed">Nagmula ito sa Griyegong salitang <em class="text-emerald-400">oikonomia</em>, na nangangahulugang "pamamahala ng sambahayan." Tinutulungan tayo nitong maunawaan kung paano gumagana ang mundo—mula sa presyo ng pagkain hanggang sa yaman ng bansa.</p>
+            </div>
+            <div class="glass rounded-2xl p-8 card-shine" style="border:1px solid rgba(251,191,36,0.1)">
+                <div class="flex items-center gap-3 mb-5"><div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center"><span class="iconify text-amber-400 text-2xl" data-icon="solar:danger-triangle-bold-duotone"></span></div><div><h3 class="font-bold text-lg text-white">Pangunahing Suliraning: Kakapusan</h3><span class="text-xs text-amber-400">Scarcity</span></div></div>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">Ang <strong class="text-amber-300">Kakapusan (Scarcity)</strong> ang pinakapangunahing suliraning pang-ekonomiya. Ibig sabihin nito ay ang kagustuhan ng tao ay <strong class="text-amber-300">walang limitasyon</strong>, ngunit ang yaman upang punan ito ay <strong class="text-amber-300">limitado lamang</strong>.</p>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">Dahil sa kakapusan, bawat lipunan ay kailangang sumagot sa tatlong pangunahing tanong:</p>
+                <div class="space-y-2">
+                    <div class="bg-amber-400/5 border border-amber-400/10 rounded-xl p-3 flex items-start gap-2"><span class="text-amber-400 font-bold text-sm">1.</span><span class="text-xs text-slate-300"><strong class="text-white">Ano</strong> ang gagawin? (What to produce?)</span></div>
+                    <div class="bg-amber-400/5 border border-amber-400/10 rounded-xl p-3 flex items-start gap-2"><span class="text-amber-400 font-bold text-sm">2.</span><span class="text-xs text-slate-300"><strong class="text-white">Paano</strong> gagawin? (How to produce?)</span></div>
+                    <div class="bg-amber-400/5 border border-amber-400/10 rounded-xl p-3 flex items-start gap-2"><span class="text-amber-400 font-bold text-sm">3.</span><span class="text-xs text-slate-300"><strong class="text-white">Sino</strong> ang makikinabang? (For whom to produce?)</span></div>
+                </div>
+            </div>
+        </div>
+        <!-- Oikos at Nomos -->
+        <div class="glass rounded-2xl p-8 card-shine mb-12" style="border:1px solid rgba(16,185,129,0.1)">
+            <h3 class="font-bold text-xl mb-6 flex items-center gap-2"><span class="iconify text-emerald-400" data-icon="solar:text-bold-duotone"></span> Etymology: Oikos at Nomos</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-emerald-400/5 border border-emerald-400/10 rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-2xl font-bold text-emerald-400">Ο</div>
+                        <div><h4 class="font-bold text-emerald-400 text-lg">Oikos</h4><span class="text-[10px] text-slate-500">Griyego</span></div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">Ang salitang <strong class="text-emerald-300">Oikos</strong> ay isang Griyegong salita na nangangahulugang <strong class="text-white">"bahay" o "tahanan"</strong>. Ito ay tumutukoy sa sambahahan o pamumuhay ng isang pamilya, kabilang ang kanilang yaman at ari-arian.</p>
+                </div>
+                <div class="bg-amber-400/5 border border-amber-400/10 rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-2xl font-bold text-amber-400">Ν</div>
+                        <div><h4 class="font-bold text-amber-400 text-lg">Nomos</h4><span class="text-[10px] text-slate-500">Griyego</span></div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">Ang salitang <strong class="text-amber-300">Nomos</strong> ay Griyegong salita na nangangahulugang <strong class="text-white">"pamamahala," "batas," o "ugali."</strong> Ito ay tumutukoy sa sistema o panuntunan na sinusunod sa isang lugar o lipunan.</p>
+                </div>
+            </div>
+            <div class="mt-6 bg-white/5 border border-white/10 rounded-xl p-5 text-center">
+                <p class="text-sm text-slate-300 leading-relaxed">Kapag pinagsama, <strong class="text-emerald-400">Oikos</strong> (bahay) + <strong class="text-amber-400">Nomos</strong> (pamamahala) = <strong class="text-white">Oikonomia</strong> → <strong class="text-emerald-400 text-lg">Ekonomiks</strong></p>
+                <p class="text-xs text-slate-500 mt-2">Ibig sabihin: "Pamamahala ng sambahayan" → Na lumawak na kahulugan bilang "Pamamahala ng yaman ng bansa"</p>
+            </div>
+        </div>
+        <!-- Micro vs Macro -->
+        <div class="glass rounded-2xl p-8 card-shine" style="border:1px solid rgba(96,165,250,0.1)">
+            <h3 class="font-bold text-xl mb-6 flex items-center gap-2"><span class="iconify text-blue-400" data-icon="solar:chart-2-bold-duotone"></span> Dalawang Sangay ng Ekonomiks</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-blue-500/5 border border-blue-400/10 rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center"><span class="iconify text-blue-400 text-xl" data-icon="solar:magnifer-bold-duotone"></span></div><h4 class="font-bold text-blue-400">Mikroekonomiks</h4></div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-3">Nag-aaral sa pag-uugali ng <strong class="text-blue-300">mga indibidwal na yunit</strong>—mga mamimili, sambahayan, at negosyo. Tinitingnan nito kung paano sila gumagawa ng desisyon at nakikipag-ugnayan sa pamilihan.</p>
+                    <div class="flex gap-2 flex-wrap"><span class="text-[10px] bg-blue-400/10 text-blue-400 px-2 py-1 rounded-full">🛒 Mamimili</span><span class="text-[10px] bg-blue-400/10 text-blue-400 px-2 py-1 rounded-full">🏭 Negosyo</span><span class="text-[10px] bg-blue-400/10 text-blue-400 px-2 py-1 rounded-full">💰 Presyo</span></div>
+                </div>
+                <div class="bg-purple-500/5 border border-purple-400/10 rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center"><span class="iconify text-purple-400 text-xl" data-icon="solar:global-bold-duotone"></span></div><h4 class="font-bold text-purple-400">Makroekonomiks</h4></div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-3">Nag-aaral sa <strong class="text-purple-300">buong ekonomiya</strong>. Tinitingnan nito ang malalaking salik tulad ng kita ng bansa, kawalan ng trabaho, at implasyon.</p>
+                    <div class="flex gap-2 flex-wrap"><span class="text-[10px] bg-purple-400/10 text-purple-400 px-2 py-1 rounded-full">📊 GDP</span><span class="text-[10px] bg-purple-400/10 text-purple-400 px-2 py-1 rounded-full">📈 Implasyon</span><span class="text-[10px] bg-purple-400/10 text-purple-400 px-2 py-1 rounded-full">👥 Walang Trabaho</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="max-w-4xl mx-auto"><div class="divider-emerald"></div></div>
+
+<!-- KEY CONCEPTS: TRADE-OFF & MARGINAL THINKING -->
+<section id="concepts" class="relative py-24 section-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-4" style="border:1px solid rgba(16,185,129,0.2)"><span class="iconify text-emerald-400" data-icon="solar:lightbulb-bolt-bold-duotone"></span><span class="text-xs text-emerald-400 tracking-wider uppercase">Paksa 2</span></div>
+            <h2 class="font-playfair text-3xl md:text-5xl font-bold mb-4">Mga Pangunahing <span class="emerald-gradient">Konsepto</span></h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">Ang Trade-off at Marginal Thinking ay mahahalagang konsepto na ginagamit sa paggawa ng desisyon sa ekonomiks.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Trade-off -->
+            <div class="glass rounded-2xl p-8 card-shine" style="border:1px solid rgba(251,191,36,0.1)">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center"><span class="iconify text-amber-400 text-2xl" data-icon="solar:scales-bold-duotone"></span></div>
+                    <div><h3 class="font-bold text-lg text-amber-400">Trade-off</h3><span class="text-xs text-amber-400/60">Pagpapalit-kapalit</span></div>
+                </div>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">Ang <strong class="text-amber-300">Trade-off</strong> ay ang sitwasyon kung saan kailangan mong <strong class="text-amber-300">pumili</strong> sa dalawa o higit pang opsyon. Kapag pumili ka ng isa, isinasakripisyo mo ang isa pa.</p>
+                <div class="bg-amber-400/5 border border-amber-400/10 rounded-xl p-4 mb-4">
+                    <h4 class="text-xs font-bold text-amber-400 mb-2">📌 Opportunity Cost</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Ang halaga ng <strong class="text-white">pinakamagandang alternatibong isinakripisyo</strong> kapag gumawa ng desisyon. Ito ang "halaga" ng bagay na hindi mo nakuha.</p>
+                </div>
+                <div class="bg-white/5 rounded-xl p-4">
+                    <h4 class="text-xs font-semibold text-white mb-2">💡 Halimbawa:</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">May ₱100 ka. Pwede mong bilhin ang libro o ang pagkain. Kung bibilhin mo ang libro, ang <strong class="text-amber-400">opportunity cost</strong> ay ang pagkain na hindi mo nabili.</p>
+                </div>
+            </div>
+
+            <!-- Marginal Thinking -->
+            <div class="glass rounded-2xl p-8 card-shine" style="border:1px solid rgba(96,165,250,0.1)">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center"><span class="iconify text-blue-400 text-2xl" data-icon="solar:calculator-bold-duotone"></span></div>
+                    <div><h3 class="font-bold text-lg text-blue-400">Marginal Thinking</h3><span class="text-xs text-blue-400/60">Marhinal na Pag-iisip</span></div>
+                </div>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">Ang <strong class="text-blue-300">Marginal Thinking</strong> ay ang paggawa ng desisyon sa pamamagitan ng paghahambing ng <strong class="text-blue-300">karagdagang (marginal) benepisyo</strong> laban sa <strong class="text-blue-300">karagdagang (marginal) gastos</strong>.</p>
+                <div class="bg-blue-400/5 border border-blue-400/10 rounded-xl p-4 mb-4">
+                    <h4 class="text-xs font-bold text-blue-400 mb-2">📌 Patakaran</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Gumawa ng desisyon kung ang <strong class="text-emerald-400">Marginal Benefit (MB) > Marginal Cost (MC)</strong>. Huwag gawin kung <strong class="text-red-400">MC > MB</strong>.</p>
+                </div>
+                <div class="bg-white/5 rounded-xl p-4">
+                    <h4 class="text-xs font-semibold text-white mb-2">💡 Halimbawa:</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Kakain ka ba ng isa pang piraso ng pizza? Kung ang sarap na nararamdaman mo (Marginal Benefit) ay mas malaki kaysa sa bayad at kabagatan (Marginal Cost), kakain ka pa. Kung hindi na masarap, titigil ka na.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="max-w-4xl mx-auto"><div class="divider-emerald"></div></div>
+
+<!-- ECONOMIC SYSTEMS -->
+<section id="systems" class="relative py-24 section-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-4" style="border:1px solid rgba(16,185,129,0.2)"><span class="iconify text-emerald-400" data-icon="solar:buildings-bold-duotone"></span><span class="text-xs text-emerald-400 tracking-wider uppercase">Paksa 3</span></div>
+            <h2 class="font-playfair text-3xl md:text-5xl font-bold mb-4">Sistemang <span class="emerald-gradient">Pang-ekonomiya</span></h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">Paano sumasagot ang iba't ibang lipunan sa tatlong pangunahing tanong sa ekonomiya.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="glass rounded-2xl p-6 card-shine glass-hover transition-all duration-300 cursor-pointer" style="border:1px solid rgba(251,191,36,0.1)" onclick="openModal('traditional')"><div class="flex items-start gap-4"><div class="topic-icon w-14 h-14 rounded-2xl bg-amber-400/15 flex items-center justify-center shrink-0 transition-all duration-300"><span class="text-2xl">🌾</span></div><div class="flex-1"><h3 class="font-bold text-lg text-white mb-1">Tradisyonal</h3><p class="text-xs text-amber-400 mb-2 italic">Batay sa Tradisyon</p><p class="text-sm text-slate-400 leading-relaxed">Ang mga desisyon ay batay sa mga tradisyon at kultura na ipinapasa mula sa mga ninuno.</p><div class="mt-3 flex gap-2 flex-wrap"><span class="text-[10px] bg-amber-400/10 text-amber-400 px-2 py-1 rounded-full">🌾 Pagsasaka</span><span class="text-[10px] bg-amber-400/10 text-amber-400 px-2 py-1 rounded-full">📜 Kultura</span></div></div></div></div>
+            <div class="glass rounded-2xl p-6 card-shine glass-hover transition-all duration-300 cursor-pointer" style="border:1px solid rgba(239,68,68,0.1)" onclick="openModal('command')"><div class="flex items-start gap-4"><div class="topic-icon w-14 h-14 rounded-2xl bg-red-400/15 flex items-center justify-center shrink-0 transition-all duration-300"><span class="text-2xl">🏛️</span></div><div class="flex-1"><h3 class="font-bold text-lg text-white mb-1">Utos (Command)</h3><p class="text-xs text-red-400 mb-2 italic">Kontrol ng Pamahalaan</p><p class="text-sm text-slate-400 leading-relaxed">Ang pamahalaan ang gumagawa ng lahat ng desisyon sa ekonomiya.</p><div class="mt-3 flex gap-2 flex-wrap"><span class="text-[10px] bg-red-400/10 text-red-400 px-2 py-1 rounded-full">🏛️ Gobyerno</span><span class="text-[10px] bg-red-400/10 text-red-400 px-2 py-1 rounded-full">📋 Sentral na Plano</span></div></div></div></div>
+            <div class="glass rounded-2xl p-6 card-shine glass-hover transition-all duration-300 cursor-pointer" style="border:1px solid rgba(16,185,129,0.1)" onclick="openModal('market')"><div class="flex items-start gap-4"><div class="topic-icon w-14 h-14 rounded-2xl bg-emerald-400/15 flex items-center justify-center shrink-0 transition-all duration-300"><span class="text-2xl">🏪</span></div><div class="flex-1"><h3 class="font-bold text-lg text-white mb-1">Pamilihan (Market)</h3><p class="text-xs text-emerald-400 mb-2 italic">Libreng Pamilihan / Kapitalismo</p><p class="text-sm text-slate-400 leading-relaxed">Ang mga desisyon ay ginagawa ng mga indibidwal at negosyo batay sa supply at demand.</p><div class="mt-3 flex gap-2 flex-wrap"><span class="text-[10px] bg-emerald-400/10 text-emerald-400 px-2 py-1 rounded-full">🏪 Libre</span><span class="text-[10px] bg-emerald-400/10 text-emerald-400 px-2 py-1 rounded-full">💰 Kumpetisyon</span></div></div></div></div>
+            <div class="glass rounded-2xl p-6 card-shine glass-hover transition-all duration-300 cursor-pointer" style="border:1px solid rgba(96,165,250,0.1)" onclick="openModal('mixed')"><div class="flex items-start gap-4"><div class="topic-icon w-14 h-14 rounded-2xl bg-blue-400/15 flex items-center justify-center shrink-0 transition-all duration-300"><span class="text-2xl">🤝</span></div><div class="flex-1"><h3 class="font-bold text-lg text-white mb-1">Halo (Mixed)</h3><p class="text-xs text-blue-400 mb-2 italic">Kombinasyon</p><p class="text-sm text-slate-400 leading-relaxed">Pagsasama ng pamilihan at utos. Pribadong negosyo na may regulasyon ng gobyerno. 🇵🇭</p><div class="mt-3 flex gap-2 flex-wrap"><span class="text-[10px] bg-blue-400/10 text-blue-400 px-2 py-1 rounded-full">🤝 Halo</span><span class="text-[10px] bg-blue-400/10 text-blue-400 px-2 py-1 rounded-full">🇵🇭 Pilipinas</span></div></div></div></div>
+        </div>
+    </div>
+</section>
+
+<div class="max-w-4xl mx-auto"><div class="divider-emerald"></div></div>
+
+<!-- FACTORS OF PRODUCTION -->
+<section id="factors" class="relative py-24 section-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-4" style="border:1px solid rgba(16,185,129,0.2)"><span class="iconify text-emerald-400" data-icon="solar:widget-bold-duotone"></span><span class="text-xs text-emerald-400 tracking-wider uppercase">Paksa 4</span></div>
+            <h2 class="font-playfair text-3xl md:text-5xl font-bold mb-4">Mga Salik ng <span class="emerald-gradient">Produksyon</span></h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">Ang apat na yaman na kailangan upang makagawa ng kalakal at serbisyo.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass rounded-2xl p-6 card-shine glass-hover transition-all duration-300" style="border:1px solid rgba(16,185,129,0.1)"><div class="w-14 h-14 rounded-2xl bg-emerald-400/15 flex items-center justify-center mb-4"><span class="text-3xl">🌍</span></div><h3 class="font-bold text-emerald-400 text-lg mb-1">Lupa</h3><p class="text-xs text-emerald-400/60 mb-3">Likas na Yaman</p><p class="text-sm text-slate-400 leading-relaxed mb-3">Lahat ng likas na yaman na ginagamit sa produksyon—lupa, tubig, mineral, at kagubatan.</p><div class="mt-4 bg-emerald-400/5 rounded-lg p-2 text-[10px] text-emerald-400 text-center">Gantimpala: Renta</div></div>
+            <div class="glass rounded-2xl p-6 card-shine glass-hover transition-all duration-300" style="border:1px solid rgba(96,165,250,0.1)"><div class="w-14 h-14 rounded-2xl bg-blue-400/15 flex items-center justify-center mb-4"><span class="text-3xl">👷</span></div><h3 class="font-bold text-blue-400 text-lg mb-1">Paggawa</h3><p class="text-xs text-blue-400/60 mb-3">Pisikal at Mental na Gawain</p><p class="text-sm text-slate-400 leading-relaxed mb-3">Ang pisikal at mental na pagsisikap ng tao na kontribusyon sa produksyon.</p><div class="mt-4 bg-blue-400/5 rounded-lg p-2 text-[10px] text-blue-400 text-center">Gantimpala: Sahod / Suweldo</div></div>
+            <div class="glass rounded-2xl p-6 card-shine glass-hover transition-all duration-300" style="border:1px solid rgba(251,191,36,0.1)"><div class="w-14 h-14 rounded-2xl bg-amber-400/15 flex items-center justify-center mb-4"><span class="text-3xl">🏗️</span></div><h3 class="font-bold text-amber-400 text-lg mb-1">Puhunan</h3><p class="text-xs text-amber-400/60 mb-3">Gawa ng Tao</p><p class="text-sm text-slate-400 leading-relaxed mb-3">Mga kagamitan, makinarya, gusali, at teknolohiyang ginamit sa produksyon.</p><div class="mt-4 bg-amber-400/5 rounded-lg p-2 text-[10px] text-amber-400 text-center">Gantimpala: Tubo (Interest)</div></div>
+            <div class="glass rounded-2xl p-6 card-shine glass-hover transition-all duration-300" style="border:1px solid rgba(236,72,153,0.1)"><div class="w-14 h-14 rounded-2xl bg-pink-400/15 flex items-center justify-center mb-4"><span class="text-3xl">💡</span></div><h3 class="font-bold text-pink-400 text-lg mb-1">Negosyante</h3><p class="text-xs text-pink-400/60 mb-3">Pangangasiwa & Paghahangad</p><p class="text-sm text-slate-400 leading-relaxed mb-3">Ang kakayahang pagsamahin ang tatlong salik at kumuha ng risk sa pagtatayo ng negosyo.</p><div class="mt-4 bg-pink-400/5 rounded-lg p-2 text-[10px] text-pink-400 text-center">Gantimpala: Tubo (Profit)</div></div>
+        </div>
+    </div>
+</section>
+
+<div class="max-w-4xl mx-auto"><div class="divider-emerald"></div></div>
+
+<!-- SUPPLY & DEMAND -->
+<section id="supply" class="relative py-24 section-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-4" style="border:1px solid rgba(16,185,129,0.2)"><span class="iconify text-emerald-400" data-icon="solar:chart-bold-duotone"></span><span class="text-xs text-emerald-400 tracking-wider uppercase">Paksa 5</span></div>
+            <h2 class="font-playfair text-3xl md:text-5xl font-bold mb-4">Supply at <span class="emerald-gradient">Demand</span></h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">Ang pinakamahalagang modelo sa ekonomiks—kung paano natutukoy ang presyo sa pamilihan.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 mb-10">
+            <div class="glass rounded-2xl p-8 card-shine" style="border:1px solid rgba(96,165,250,0.1)">
+                <div class="flex items-center gap-3 mb-5"><div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center"><span class="iconify text-blue-400 text-2xl" data-icon="solar:bag-heart-bold-duotone"></span></div><div><h3 class="font-bold text-lg text-blue-400">Demand (Kahilingan)</h3><span class="text-xs text-blue-400/60">Panig ng Mamimili</span></div></div>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">Ang <strong class="text-blue-300">Demand</strong> ay dami ng kalakal o serbisyo na handa at kayang bilhin ng mga mamimili sa iba't ibang presyo.</p>
+                <div class="bg-blue-400/5 border border-blue-400/10 rounded-xl p-4 mb-4">
+                    <h4 class="text-xs font-bold text-blue-400 mb-2">📜 Batas ng Demand</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Kapag tumaas ang presyo, <strong class="text-red-400">bumababa</strong> ang demand. Kapag bumaba ang presyo, <strong class="text-emerald-400">tumataas</strong> ang demand.</p>
+                    <p class="text-[10px] text-slate-500 mt-2">↑ Presyo = ↓ Demand | ↓ Presyo = ↑ Demand</p>
+                </div>
+            </div>
+            <div class="glass rounded-2xl p-8 card-shine" style="border:1px solid rgba(16,185,129,0.1)">
+                <div class="flex items-center gap-3 mb-5"><div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center"><span class="iconify text-emerald-400 text-2xl" data-icon="solar:box-bold-duotone"></span></div><div><h3 class="font-bold text-lg text-emerald-400">Supply (Alokan)</h3><span class="text-xs text-emerald-400/60">Panig ng Produsyer</span></div></div>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">Ang <strong class="text-emerald-300">Supply</strong> ay dami ng kalakal o serbisyo na handa at kayang ipagbili ng mga produsyer sa iba't ibang presyo.</p>
+                <div class="bg-emerald-400/5 border border-emerald-400/10 rounded-xl p-4 mb-4">
+                    <h4 class="text-xs font-bold text-emerald-400 mb-2">📜 Batas ng Supply</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Kapag tumaas ang presyo, <strong class="text-emerald-400">tumataas</strong> ang supply. Kapag bumaba ang presyo, <strong class="text-red-400">bumababa</strong> ang supply.</p>
+                    <p class="text-[10px] text-slate-500 mt-2">↑ Presyo = ↑ Supply | ↓ Presyo = ↓ Supply</p>
+                </div>
+            </div>
+        </div>
+        <div class="glass rounded-2xl p-8 card-shine" style="border:1px solid rgba(251,191,36,0.1)">
+            <div class="flex items-center gap-3 mb-5"><div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center"><span class="iconify text-amber-400 text-2xl" data-icon="solar:scales-bold-duotone"></span></div><div><h3 class="font-bold text-lg text-amber-400">Presyo ng Ekilibrium</h3><span class="text-xs text-amber-400/60">Kung Saan Nagkakatugon ang Supply at Demand</span></div></div>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">Ang <strong class="text-amber-300">Ekilibrium</strong> ay ang presyo kung saan ang dami ng supply ay katumbas ng dami ng demand. Sa puntong ito, balanse ang pamilihan.</p>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-blue-400/5 border border-blue-400/10 rounded-xl p-4 text-center"><div class="text-2xl mb-2">📉</div><h4 class="text-xs font-bold text-blue-400 mb-1">Surplus (Kalabisan)</h4><p class="text-[10px] text-slate-400">Supply > Demand. Masyadong mataas ang presyo.</p></div>
+                <div class="bg-amber-400/5 border border-amber-400/10 rounded-xl p-4 text-center"><div class="text-2xl mb-2">⚖️</div><h4 class="text-xs font-bold text-amber-400 mb-1">Ekilibrium</h4><p class="text-[10px] text-slate-400">Supply = Demand. Balanse at stable ang presyo.</p></div>
+                <div class="bg-red-400/5 border border-red-400/10 rounded-xl p-4 text-center"><div class="text-2xl mb-2">📈</div><h4 class="text-xs font-bold text-red-400 mb-1">Shortage (Kakulangan)</h4><p class="text-[10px] text-slate-400">Demand > Supply. Masyadong mababa ang presyo.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="max-w-4xl mx-auto"><div class="divider-emerald"></div></div>
+
+<!-- QUIZ -->
+<section id="quiz" class="relative py-24 section-hidden">
+    <div class="max-w-3xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-4" style="border:1px solid rgba(16,185,129,0.2)"><span class="iconify text-emerald-400" data-icon="solar:diploma-verified-bold-duotone"></span><span class="text-xs text-emerald-400 tracking-wider uppercase">Pagsusulit</span></div>
+            <h2 class="font-playfair text-3xl md:text-4xl font-bold mb-4">Subukan ang <span class="emerald-gradient">Kaalaman</span></h2>
+        </div>
+        <div id="quizContainer" class="glass rounded-2xl p-8"></div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative py-12 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col items-center gap-6">
+            <div class="flex items-center gap-3"><img src="https://z-cdn-media.chatglm.cn/files/c4d25cf6-95e6-4ffb-855c-5a49be0569e3.jpg?auth_key=1881512784-a706d6f2bbe046d6b8d4e9b4703c53bb-0-3bc2e23740518d82c457efaf7290f646" alt="9-Topaz" class="w-12 h-12 rounded-full object-cover ring-2 ring-emerald-400/30"><div><span class="font-bold text-emerald-400 text-xl">9-TOPAZ</span><p class="text-xs text-slate-500">AP 9 — Ekonomiks</p></div></div>
+            <div class="flex flex-wrap justify-center gap-6 text-center">
+                <div class="glass rounded-xl px-5 py-3"><p class="text-[10px] text-slate-600 uppercase tracking-wider mb-1">Guro</p><p class="text-sm font-semibold text-emerald-400">Ma'am Suarez</p></div>
+                <div class="glass rounded-xl px-5 py-3"><p class="text-[10px] text-slate-600 uppercase tracking-wider mb-1">Ginawa ni</p><p class="text-sm font-semibold text-cyan-400">Kian V</p></div>
+                <div class="glass rounded-xl px-5 py-3"><p class="text-[10px] text-slate-600 uppercase tracking-wider mb-1">Seksyon</p><p class="text-sm font-semibold text-white">Baitang 9 — Topaz</p></div>
+            </div>
+            <p class="text-[10px] text-slate-700">© 2025 9-Topaz • AP 9 Ekonomiks • Karapatang nakalaan.</p>
+        </div>
+    </div>
+</footer>
+</div>
+
+<!-- MODAL -->
+<div id="detailModal" class="modal-overlay fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="modal-content glass rounded-2xl p-8 max-w-lg w-full max-h-[80vh] overflow-y-auto">
+        <div class="flex items-center justify-between mb-6"><h3 id="modalTitle" class="font-bold text-xl"></h3><button onclick="closeModal()" class="text-slate-400 hover:text-white transition-colors"><span class="iconify text-xl" data-icon="solar:close-circle-bold-duotone"></span></button></div>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<script>
+// LOGIN
+const CORRECT_PASSCODE='4421topaz';const passcodeInput=document.getElementById('passcodeInput');const loginError=document.getElementById('loginError');
+document.body.style.overflow='hidden';passcodeInput.focus();
+function toggleVis(){const i=document.getElementById('passcodeInput');const e=document.getElementById('eyeIcon');if(i.type==='password'){i.type='text';e.setAttribute('data-icon','solar:eye-closed-bold-duotone')}else{i.type='password';e.setAttribute('data-icon','solar:eye-bold-duotone')}}
+function submitPasscode(){const e=passcodeInput.value.trim();if(e===CORRECT_PASSCODE){document.getElementById('loginGate').classList.add('unlocked');document.getElementById('mainContent').classList.add('revealed');document.body.style.overflow='auto'}else{passcodeInput.classList.add('shake-error');loginError.style.opacity='1';setTimeout(()=>{passcodeInput.classList.remove('shake-error');passcodeInput.value='';passcodeInput.focus()},800);setTimeout(()=>{loginError.style.opacity='0'},3000)}}
+passcodeInput.addEventListener('keydown',function(e){if(e.key==='Enter')submitPasscode();else{loginError.style.opacity='0';passcodeInput.classList.remove('shake-error')}});
+
+// MAIN JS
+document.getElementById('mobileMenuBtn').addEventListener('click',()=>{document.getElementById('mobileMenu').classList.toggle('hidden')});
+document.querySelectorAll('#mobileMenu a').forEach(l=>{l.addEventListener('click',()=>document.getElementById('mobileMenu').classList.add('hidden'))});
+const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('section-visible')})},{threshold:0.08});
+document.querySelectorAll('.section-hidden').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+
+// Modal
+const modalData={
+    traditional:{title:'🌾 Tradisyonal na Ekonomiya',content:`<div class="space-y-4"><div class="bg-amber-400/5 border border-amber-400/10 rounded-xl p-5"><h4 class="text-sm font-bold text-amber-400 mb-2">Paano Ito Gumagana</h4><p class="text-sm text-slate-300 leading-relaxed">Ang mga desisyon sa ekonomiya ay batay sa <strong class="text-amber-300">mga tradisyon at kultura</strong> na ipinapasa mula sa mga ninuno. Ang mga tao ay gumagawa ng parehong trabaho tulad ng kanilang mga magulang.</p></div><div class="bg-amber-400/5 border border-amber-400/10 rounded-xl p-5"><h4 class="text-sm font-bold text-amber-400 mb-2">Katangian</h4><ul class="space-y-2 text-sm text-slate-300"><li class="flex gap-2"><span class="text-amber-400">✦</span> Batay sa pagsasaka, pangingisda, pangangaso</li><li class="flex gap-2"><span class="text-amber-400">✦</span> Sistemang barter sa halip ng pera</li><li class="flex gap-2"><span class="text-amber-400">✦</span> Tahimik at hindi nagbabago</li></ul></div><div class="bg-emerald-400/5 border border-emerald-400/10 rounded-xl p-5"><h4 class="text-sm font-bold text-emerald-400 mb-2">✅ Bentahe & ❌ Disbentahe</h4><div class="grid grid-cols-2 gap-3"><div class="text-xs text-slate-300"><p class="text-emerald-400 font-semibold mb-1">Bentahe:</p><p>• Stable at predictable</p><p>• Malakas na pagkakaisa</p></div><div class="text-xs text-slate-300"><p class="text-red-400 font-semibold mb-1">Disbentahe:</p><p>• Mababang antas ng buhay</p><p>• Walang pagbabago</p></div></div></div></div>`},
+    command:{title:'🏛️ Ekonomiyang Utos',content:`<div class="space-y-4"><div class="bg-red-400/5 border border-red-400/10 rounded-xl p-5"><h4 class="text-sm font-bold text-red-400 mb-2">Paano Ito Gumagana</h4><p class="text-sm text-slate-300 leading-relaxed">Ang <strong class="text-red-300">pamahalaan ang kumokontrol</strong> sa lahat ng desisyon sa ekonomiya. Isang sentral na awtoridad ang nagdedesisyon kung ano ang gagawin, paano gagawin, at sino ang makikinabang.</p></div><div class="bg-red-400/5 border border-red-400/10 rounded-xl p-5"><h4 class="text-sm font-bold text-red-400 mb-2">Katangian</h4><ul class="space-y-2 text-sm text-slate-300"><li class="flex gap-2"><span class="text-red-400">✦</span> Pag-aari ng gobyerno sa lahat ng yaman</li><li class="flex gap-2"><span class="text-red-400">✦</span> Sentral na pagpaplano</li><li class="flex gap-2"><span class="text-red-400">✦</span> Limitadong pagpipilian ng mamimili</li></ul></div><div class="bg-emerald-400/5 border border-emerald-400/10 rounded-xl p-5"><h4 class="text-sm font-bold text-emerald-400 mb-2">✅ Bentahe & ❌ Disbentahe</h4><div class="grid grid-cols-2 gap-3"><div class="text-xs text-slate-300"><p class="text-emerald-400 font-semibold mb-1">Bentahe:</p><p>• Pantay na distribusyon</p><p>• Kaunti ang walang trabaho</p></div><div class="text-xs text-slate-300"><p class="text-red-400 font-semibold mb-1">Disbentahe:</p><p>• Walang kalayaan</p><p>• Hindi epektibo</p></div></div></div></div>`},
+    market:{title:'🏪 Ekonomiyang Pamilihan',content:`<div class="space-y-4"><div class="bg-emerald-400/5 border border-emerald-400/10 rounded-xl p-5"><h4 class="text-sm font-bold text-emerald-400 mb-2">Paano Ito Gumagana</h4><p class="text-sm text-slate-300 leading-relaxed">Ang mga desisyon ay ginagawa ng <strong class="text-emerald-300">mga indibidwal at pribadong negosyo</strong> batay sa supply at demand. Ang presyo ay tinutukoy ng pamilihan, hindi ng gobyerno.</p></div><div class="bg-emerald-400/5 border border-emerald-400/10 rounded-xl p-5"><h4 class="text-sm font-bold text-emerald-400 mb-2">Katangian</h4><ul class="space-y-2 text-sm text-slate-300"><li class="flex gap-2"><span class="text-emerald-400">✦</span> Pribadong pag-aari</li><li class="flex gap-2"><span class="text-emerald-400">✦</span> Presyo batay sa supply at demand</li><li class="flex gap-2"><span class="text-emerald-400">✦</span> Kumpetisyon at inobasyon</li></ul></div><div class="bg-emerald-400/5 border border-emerald-400/10 rounded-xl p-5"><h4 class="text-sm font-bold text-emerald-400 mb-2">✅ Bentahe & ❌ Disbentahe</h4><div class="grid grid-cols-2 gap-3"><div class="text-xs text-slate-300"><p class="text-emerald-400 font-semibold mb-1">Bentahe:</p><p>• Kalayaang pumili</p><p>• Maraming pagpipilian</p></div><div class="text-xs text-slate-300"><p class="text-red-400 font-semibold mb-1">Disbentahe:</p><p>• Hindi pantay ang kita</p><p>• Monopolyo</p></div></div></div></div>`},
+    mixed:{title:'🤝 Halong Ekonomiya',content:`<div class="space-y-4"><div class="bg-blue-400/5 border border-blue-400/10 rounded-xl p-5"><h4 class="text-sm font-bold text-blue-400 mb-2">Paano Ito Gumagana</h4><p class="text-sm text-slate-300 leading-relaxed">Pagsasama ng elemento ng pamilihan at utos. Ang mga pribadong negosyo ay malayang gumagana, ngunit ang pamahalaan ay nagreregula upang protektahan ang mga mamimili. <strong class="text-blue-300">Ginagamit ito sa Pilipinas.</strong></p></div><div class="bg-blue-400/5 border border-blue-400/10 rounded-xl p-5"><h4 class="text-sm font-bold text-blue-400 mb-2">Katangian</h4><ul class="space-y-2 text-sm text-slate-300"><li class="flex gap-2"><span class="text-blue-400">✦</span> Pribado at pampublikong sektor</li><li class="flex gap-2"><span class="text-blue-400">✦</span> Regulasyon ng gobyerno</li><li class="flex gap-2"><span class="text-blue-400">✦</span> Proteksyon sa mamimili</li></ul></div><div class="bg-emerald-400/5 border border-emerald-400/10 rounded-xl p-5"><h4 class="text-sm font-bold text-emerald-400 mb-2">✅ Bentahe & ❌ Disbentahe</h4><div class="grid grid-cols-2 gap-3"><div class="text-xs text-slate-300"><p class="text-emerald-400 font-semibold mb-1">Bentahe:</p><p>• Balanse ng kalayaan at regulasyon</p><p>• Proteksyon sa mahihirap</p></div><div class="text-xs text-slate-300"><p class="text-red-400 font-semibold mb-1">Disbentahe:</p><p>• Masyadong nakikialam ang gobyerno</p><p>• Mataas na buwis</p></div></div></div></div>`}
+};
+function openModal(key){const d=modalData[key];document.getElementById('modalTitle').textContent=d.title;document.getElementById('modalContent').innerHTML=d.content;document.getElementById('detailModal').classList.add('active')}
+function closeModal(){document.getElementById('detailModal').classList.remove('active')}
+document.getElementById('detailModal').addEventListener('click',e=>{if(e.target===document.getElementById('detailModal'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// Quiz
+const quizData=[
+    {q:'Ano ang pangunahing suliraning pang-ekonomiya?',opts:['Implasyon','Kakapusan (Scarcity)','Kawalan ng trabaho','Buwis'],ans:1},
+    {q:'Ano ang Griyegong salitang nangangahulugang "bahay" o "tahanan"?',opts:['Nomos','Oikos','Polis','Demokrasia'],ans:1},
+    {q:'Ano ang Griyegong salitang nangangahulugang "pamamahala" o "batas"?',opts:['Oikos','Nomos','Logos','Ethos'],ans:1},
+    {q:'Ano ang Trade-off?',opts:['Pagbili ng murang gamit','Pagpapalit-kapalit o pagsasakripisyo ng isa para sa iba','Pag-iipon ng pera','Paghingi ng tulong sa gobyerno'],ans:1},
+    {q:'Ano ang Opportunity Cost?',opts:['Halaga ng biniling gamit','Pinakamagandang alternatibong isinakripisyo','Buwis na binabayaran','Kita mula sa negosyo'],ans:1},
+    {q:'Kapag tumaas ang presyo, ano ang mangyayari sa demand (Batas ng Demand)?',opts:['Tataas ang demand','Bababa ang demand','Mananatili ang demand','Tataas ang supply'],ans:1},
+    {q:'Anong salik ng produksyon ang nakakatanggap ng "Renta"?',opts:['Paggawa','Puhunan','Lupa','Negosyante'],ans:2},
+    {q:'Anong sistemang pang-ekonomiya ang ginagamit sa Pilipinas?',opts:['Tradisyonal','Utos','Pamilihan','Halo (Mixed)'],ans:3},
+    {q:'Ano ang Marginal Thinking?',opts:['Pagbili ng marami','Paghahambing ng karagdagang benepisyo at gastos','Paggawa ng walang plano','Pag-iipon ng pera'],ans:1},
+    {q:'Sino ang kumokontrol sa lahat ng yaman sa Command Economy?',opts:['Mamimili','Negosyante','Pamahalaan','Mga matanda'],ans:2}
+];
+let currentQ=0,score=0,answered=false;
+function renderQuiz(){const c=document.getElementById('quizContainer');if(currentQ>=quizData.length){const p=Math.round((score/quizData.length)*100);let e='🎉',m='Bihasa ka sa Ekonomiks!';if(p<50){e='😔';m='Kailangan pang mag-aral. Subukan muli!'}else if(p<80){e='👍';m='Magaling! Malapit na!'}c.innerHTML=`<div class="text-center py-8"><div class="text-6xl mb-4">${e}</div><h3 class="font-bold text-2xl mb-2">${score} / ${quizData.length}</h3><p class="text-emerald-400 font-semibold mb-2">${p}%</p><p class="text-slate-400 text-sm mb-6">${m}</p><button onclick="resetQuiz()" class="emerald-bg text-black font-semibold px-8 py-3 rounded-xl hover:opacity-90 transition-all">Subukan Muli</button></div>`;return}const q=quizData[currentQ];answered=false;c.innerHTML=`<div class="flex items-center justify-between mb-6"><span class="text-xs text-slate-500">Tanong ${currentQ+1} ng ${quizData.length}</span><span class="text-xs text-emerald-400 font-semibold">Iskor: ${score}</span></div><div class="w-full bg-white/5 rounded-full h-1.5 mb-8"><div class="emerald-bg h-1.5 rounded-full transition-all duration-500" style="width:${(currentQ/quizData.length)*100}%"></div></div><h3 class="font-bold text-lg mb-6 leading-relaxed">${q.q}</h3><div class="space-y-3" id="quizOpts">${q.opts.map((o,i)=>`<button onclick="checkAns(${i})" class="quiz-option w-full text-left glass rounded-xl px-5 py-3.5 text-sm text-slate-300 border border-white/10 transition-all flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-xs font-bold text-slate-500 shrink-0">${String.fromCharCode(65+i)}</span>${o}</button>`).join('')}</div>`}
+function checkAns(s){if(answered)return;answered=true;const q=quizData[currentQ];const o=document.querySelectorAll('.quiz-option');o.forEach((op,i)=>{op.style.pointerEvents='none';if(i===q.ans){op.style.borderColor='#10b981';op.style.background='rgba(16,185,129,0.1)'}else if(i===s&&i!==q.ans){op.style.borderColor='#ef4444';op.style.background='rgba(239,68,68,0.1)'}});if(s===q.ans)score++;setTimeout(()=>{currentQ++;renderQuiz()},1200)}
+function resetQuiz(){currentQ=0;score=0;renderQuiz()}
+renderQuiz();
+</script>
+</body>
+</html>
